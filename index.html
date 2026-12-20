@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangPrompt — Literasi &amp; Etika Prompt AI</title>
+  <style>
+    /* =====================================================================
+       Variabel Desain & Tema RuangPrompt (Refined UI/UX: Clean & Friendly)
+       ===================================================================== */
+    :root {
+      --bg: #F4F7FC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5FD;
+      --surface-muted: #F8FAFC;
+      --navy: #0F1E3A;
+      --navy-soft: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-soft: #EEF2F7;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --lilac: #7C3AED;
+      --lilac-soft: #F3E8FF;
+      --teal: #0D9488;
+      --teal-soft: #CCFBF1;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --coral: #DC2626;
+      --coral-soft: #FEE2E2;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 10px rgba(15, 30, 58, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 30, 58, 0.07);
+      --shadow-glow: 0 6px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.06) 0%, transparent 38%),
+        var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    /* Navigasi Atas (Sticky & Rapi) */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--lilac));
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Tampilan Halaman (Views) */
+    .view {
+      display: none;
+      animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Kartu, Tombol & Badge */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .card-hover:hover {
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-blue {
+      background: linear-gradient(160deg, #EFF6FF 0%, #FFFFFF 68%);
+      border-color: #BFDBFE;
+    }
+
+    .card-lilac {
+      background: linear-gradient(160deg, #F5F3FF 0%, #FFFFFF 68%);
+      border-color: #DDD6FE;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: #CBD5E1;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy-soft);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost.is-active {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .btn-lilac {
+      background: var(--lilac-soft);
+      color: var(--lilac);
+      border-color: #DDD6FE;
+    }
+
+    .btn-lilac:hover {
+      filter: brightness(0.97);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .badge-lilac {
+      background: var(--lilac-soft);
+      color: var(--lilac);
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .badge-neutral {
+      background: var(--surface-soft);
+      color: var(--navy-soft);
+    }
+
+    /* Tata Letak Grid & Jarak */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .container {
+        padding: 24px 28px;
+      }
+      .grid-2 {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mt-12 { margin-top: 12px; }
+    .mt-18 { margin-top: 18px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .mb-18 { margin-bottom: 18px; }
+
+    .divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 18px 0;
+    }
+
+    /* Onboarding */
+    .onboarding-wrap {
+      max-width: 560px;
+      margin: 34px auto;
+    }
+
+    .onboarding-card {
+      padding: 32px 24px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      border-color: #DBEAFE;
+    }
+
+    @media (min-width: 768px) {
+      .onboarding-card {
+        padding: 40px 36px;
+      }
+    }
+
+    .onboarding-card h1 {
+      font-size: 1.75rem;
+      line-height: 1.22;
+      margin: 14px 0 12px;
+      letter-spacing: -0.025em;
+    }
+
+    .onboarding-card p {
+      color: var(--navy-soft);
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .feature-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feature-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--navy-soft);
+    }
+
+    .feature-pill strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    /* Hero & Switcher */
+    .hero-title {
+      font-size: 1.48rem;
+      line-height: 1.24;
+      margin: 12px 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 820px) {
+      .hero-title {
+        font-size: 1.82rem;
+      }
+    }
+
+    .switcher-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--navy-soft);
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--blue);
+      box-shadow: 0 2px 6px rgba(15, 30, 58, 0.06);
+    }
+
+    .quote-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .quote-box.weak {
+      border-left-color: var(--amber);
+      background: #FFFBEB;
+    }
+
+    /* Formulir & Chip */
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      color: var(--navy);
+      background: var(--surface);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+    }
+
+    textarea {
+      min-height: 128px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1px solid #DDD6FE;
+      background: var(--lilac-soft);
+      color: var(--lilac);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .chip:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    /* Stepper, Rubrik & Progres */
+    .stepper {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-pill:hover {
+      border-color: #CBD5E1;
+      background: var(--surface-soft);
+    }
+
+    .step-pill.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+    }
+
+    .step-pill.done {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    .rubric-list {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .rubric-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      background: var(--surface);
+    }
+
+    .rubric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .rubric-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .highlight-box {
+      background: var(--surface-muted);
+      border: 1.5px dashed #CBD5E1;
+      border-radius: var(--radius-md);
+      padding: 13px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    mark.warn {
+      background: var(--amber-soft);
+      color: #92400E;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .feedback-list {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--navy-soft);
+      margin-top: 6px;
+    }
+
+    .feedback-list li {
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--lilac));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Footer Ringkas */
+    .app-footer {
+      text-align: center;
+      padding: 20px 10px 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 30, 58, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 60;
+      box-shadow: var(--shadow-md);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Topbar Navigasi -->
+    <header class="topbar" id="topbar" style="display:none;">
+      <button class="brand" id="brand-home-btn" type="button">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 6.5C5 5.11929 6.11929 4 7.5 4H14.5C15.8807 4 17 5.11929 17 6.5V12.5C17 13.8807 15.8807 15 14.5 15H10L6.5 18V15H7.5C6.11929 15 5 13.8807 5 12.5V6.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 8.5L10.5 10L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.8 11.5H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M19.5 3L20.1 4.9L22 5.5L20.1 6.1L19.5 8L18.9 6.1L17 5.5L18.9 4.9L19.5 3Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>RuangPrompt</span>
+      </button>
+      <nav class="nav-actions" aria-label="Navigasi Utama">
+        <button class="btn btn-ghost btn-sm" data-nav="home" type="button">Beranda</button>
+        <button class="btn btn-ghost btn-sm" data-nav="exercise" type="button">Latihan</button>
+        <button class="btn btn-ghost btn-sm" data-nav="sandbox" type="button">Sandbox</button>
+        <button class="btn btn-ghost btn-sm" data-nav="progress" type="button">Progres</button>
+        <button class="btn btn-secondary btn-sm" id="btn-open-guide" type="button">Panduan</button>
+      </nav>
+    </header>
+
+    <!-- Halaman 1: Onboarding -->
+    <section id="view-onboarding" class="view active">
+      <div class="onboarding-wrap">
+        <div class="card onboarding-card">
+          <span class="badge badge-blue">RuangPrompt &bull; Literasi &amp; Etika Prompt AI</span>
+          <h1>Susun prompt yang jelas, jujur, dan beretika.</h1>
+          <p>
+            Hasil AI sering kurang pas bukan karena AI-nya selalu salah, tapi karena konteks dan batasannya belum jelas. Yuk, latihan bareng di ruang yang santai dan terarah.
+          </p>
+
+          <div class="feature-pills">
+            <div class="feature-pill">
+              <strong>6 Latihan Terarah</strong>
+              Modul konteks, bias &amp; cek fakta.
+            </div>
+            <div class="feature-pill">
+              <strong>4 Kriteria Rubrik</strong>
+              Skor &amp; sorotan otomatis 0&ndash;8.
+            </div>
+            <div class="feature-pill">
+              <strong>Tanpa Akun</strong>
+              Progres tersimpan lokal di perangkatmu.
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="nickname-input">Nama panggilan (opsional)</label>
+            <input type="text" id="nickname-input" placeholder="Contoh: Naya, Raka, atau siapa saja" maxlength="30" />
+            <div class="helper-text">Hanya dipakai untuk menyapa dan menyimpan progres di perangkat ini.</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-start-app" type="button">Mulai Belajar &rarr;</button>
+            <button class="btn btn-secondary" id="btn-start-guest" type="button">Lewati sebagai Tamu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman 2: Beranda -->
+    <section id="view-home" class="view">
+      <div class="grid-2 mb-18">
+        <div class="card card-blue">
+          <span class="badge badge-teal" id="home-greeting-badge">Halo, Sobat RuangPrompt!</span>
+          <h2 class="hero-title">Belajar menulis konteks &amp; batasan yang jelas untuk AI.</h2>
+          <p style="color:var(--navy-soft); font-size:0.94rem; margin-bottom:18px;">
+            Latihan terarah lewat studi kasus singkat dengan umpan balik otomatis 4 kriteria: kejelasan tujuan, konteks &amp; batasan, netralitas bahasa, dan integritas fakta.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-next-ex" type="button">Mulai / Lanjut Latihan &rarr;</button>
+            <button class="btn btn-secondary" data-nav="sandbox" type="button">Coba Prompt Sandbox</button>
+          </div>
+        </div>
+
+        <div class="card card-lilac">
+          <div class="flex-between mb-8">
+            <span class="badge badge-lilac">Lihat Bedanya Langsung</span>
+            <span class="helper-text">Preview Interaktif</span>
+          </div>
+          <div class="switcher-tabs">
+            <button class="tab-btn active" id="tab-weak" type="button">Prompt Kabur</button>
+            <button class="tab-btn" id="tab-strong" type="button">Berbatasan Jelas</button>
+          </div>
+          <div class="quote-box weak" id="preview-prompt-text">
+            "Jelaskan tentang perubahan iklim dan dampaknya."
+          </div>
+          <div class="helper-text" id="preview-prompt-note" style="font-size:0.84rem; color:var(--navy-soft);">
+            <strong>Dampak:</strong> Terlalu umum. AI bisa menjawab melebar, terlalu teknis, atau tidak fokus pada kebutuhan belajarmu.
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-18">
+        <div class="flex-between mb-12">
+          <div>
+            <span class="badge badge-blue mb-8">Modul 1</span>
+            <h3 style="font-size:1.15rem;">Konteks &amp; Batasan yang Jelas</h3>
+          </div>
+          <span class="badge badge-blue" id="home-progress-pill">0 / 3 Selesai</span>
+        </div>
+        <div class="grid-3" id="exercise-cards-container"></div>
+      </div>
+
+      <div class="card mb-18">
+        <div class="flex-between mb-12">
+          <div>
+            <span class="badge badge-lilac mb-8">Modul 2</span>
+            <h3 style="font-size:1.15rem;">Bias, Disinformasi &amp; Klaim Mutlak</h3>
+          </div>
+          <span class="badge badge-lilac" id="home-mod2-progress-pill">0 / 3 Selesai</span>
+        </div>
+        <div class="grid-3" id="mod2-exercise-cards-container"></div>
+      </div>
+    </section>
+
+    <!-- Halaman 3: Latihan Terarah -->
+    <section id="view-exercise" class="view">
+      <div class="card mb-18">
+        <div class="flex-between">
+          <div>
+            <span class="badge badge-lilac" id="ex-level-badge">Modul 1 &bull; Latihan 1</span>
+            <h2 style="font-size:1.32rem; margin-top:6px;" id="ex-title">Judul Latihan</h2>
+          </div>
+          <div class="stepper" id="exercise-stepper"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="helper-text" style="font-weight:700; color:var(--blue); margin-bottom:4px; letter-spacing:0.03em;">SKENARIO KASUS</div>
+          <p id="ex-scenario" style="margin-bottom:16px; font-size:0.94rem; color:var(--navy-soft);"></p>
+
+          <div class="input-group">
+            <label for="ex-prompt-input">Draf Prompt Kamu</label>
+            <textarea id="ex-prompt-input" placeholder="Tulis prompt yang lebih jelas, spesifik, dan beretika di sini..."></textarea>
+            <div class="flex-between">
+              <span class="helper-text">Klik chip di bawah untuk menyisipkan batasan cepat:</span>
+              <span class="helper-text" id="ex-word-count">0 kata</span>
+            </div>
+            <div class="chip-row" id="ex-chips"></div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn btn-primary" id="btn-check-ex" type="button">Cek Prompt</button>
+            <button class="btn btn-secondary btn-sm" id="btn-weak-ex" type="button">Coba Contoh Lemah</button>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-ex" type="button">Bersihkan</button>
+          </div>
+
+          <div id="attempt-history-wrap" style="display:none; margin-top:16px;">
+            <div class="divider"></div>
+            <div class="helper-text" style="font-weight:700; color:var(--navy); margin-bottom:6px;">Riwayat Percobaan Latihan Ini:</div>
+            <div class="chip-row" id="attempt-pills"></div>
+          </div>
+        </div>
+
+        <div class="card" id="ex-feedback-panel">
+          <div id="ex-feedback-empty" style="text-align:center; padding:34px 14px; color:var(--muted);">
+            <span class="badge badge-blue mb-8">Umpan Balik Rubrik</span>
+            <h3 style="color:var(--navy); margin-bottom:6px;">Belum ada draf yang dicek</h3>
+            <p style="font-size:0.9rem;">
+              Tulis draf prompt di sebelah kiri lalu klik <strong>Cek Prompt</strong> untuk melihat evaluasi 4 kriteria dan saran perbaikannya.
+            </p>
+          </div>
+          <div id="ex-feedback-result" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman 4: Prompt Sandbox -->
+    <section id="view-sandbox" class="view">
+      <div class="card mb-18 card-lilac">
+        <span class="badge badge-lilac">Prompt Sandbox</span>
+        <h2 style="font-size:1.35rem; margin-top:6px;">Uji Coba Bebas &amp; Bandingkan Before &rarr; After</h2>
+        <p style="color:var(--navy-soft); font-size:0.92rem; margin-top:4px;">
+          Ketik prompt akademik atau edukasi apa pun untuk melihat penilaian 4 kriteria, kata berisiko, dan saran revisi.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="input-group">
+            <label for="sb-mode">Konteks Penggunaan</label>
+            <select id="sb-mode">
+              <option value="belajar">Belajar &amp; Ringkasan Materi</option>
+              <option value="edukasi">Edukasi &amp; Diskusi Publik</option>
+              <option value="umum">Keperluan Umum</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="sb-prompt-input">Prompt yang Ingin Diuji</label>
+            <textarea id="sb-prompt-input" placeholder="Contoh: Jelaskan dampak perubahan iklim bagi wilayah pesisir untuk siswa SMA dalam 4 poin ringkas dan tandai bagian yang perlu dicek dari sumber resmi."></textarea>
+            <div class="helper-text" id="sb-challenge-hint" style="color:var(--lilac); font-weight:600;">
+              Fokuskan pada tujuan jelas, konteks/batasan, netralitas klaim, dan verifikasi sumber resmi.
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-eval-sandbox" type="button">Analisis &amp; Bandingkan</button>
+            <button class="btn btn-secondary btn-sm" id="btn-load-preset" type="button">Muat Contoh Kasus</button>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-sandbox" type="button">Bersihkan</button>
+          </div>
+        </div>
+
+        <div class="card" id="sb-result-panel">
+          <div style="text-align:center; padding:34px 14px; color:var(--muted);">
+            <span class="badge badge-teal mb-8">Hasil Analisis</span>
+            <h3 style="color:var(--navy); margin-bottom:6px;">Siap menganalisis drafmu</h3>
+            <p style="font-size:0.9rem;">Klik <strong>Analisis &amp; Bandingkan</strong> atau muat salah satu contoh kasus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman 5: Progres -->
+    <section id="view-progress" class="view">
+      <div class="flex-between mb-18">
+        <div>
+          <span class="badge badge-blue">Ringkasan Progres</span>
+          <h2 style="font-size:1.35rem; margin-top:6px;">Capaian Belajar &amp; Koleksi Prompt</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="btn-export-json" type="button">Ekspor JSON</button>
+          <button class="btn btn-secondary btn-sm" style="color:var(--coral); border-color:#FECACA;" id="btn-open-reset" type="button">Reset Progres</button>
+        </div>
+      </div>
+
+      <div class="grid-3 mb-18">
+        <div class="card card-blue">
+          <div class="flex-between mb-8">
+            <div class="helper-text">Pengguna</div>
+            <button class="btn btn-secondary btn-sm" id="btn-edit-nickname" type="button">Ubah Nama</button>
+          </div>
+          <div style="font-size:1.3rem; font-weight:800;" id="prog-user">Tamu</div>
+        </div>
+        <div class="card card-lilac">
+          <div class="helper-text">Latihan Selesai (Modul 1 &amp; 2)</div>
+          <div style="font-size:1.3rem; font-weight:800;" id="prog-exercises">0 / 6</div>
+        </div>
+        <div class="card">
+          <div class="helper-text">Total Percobaan &amp; Prompt Tersimpan</div>
+          <div style="font-size:1.3rem; font-weight:800;" id="prog-attempts">0 uji &bull; 0 simpan</div>
+        </div>
+      </div>
+
+      <div class="card mb-18">
+        <div class="flex-between mb-12">
+          <h3 style="margin:0;">Ringkasan Kekuatan &amp; Area Latihan</h3>
+          <span class="badge badge-lilac" id="prog-focus-badge">Analisis Kriteria</span>
+        </div>
+        <div id="prog-strength-weakness" style="display:grid; gap:12px;"></div>
+      </div>
+
+      <div class="card mb-18">
+        <div class="flex-between mb-12">
+          <h3 style="margin:0;">Ringkasan Skor Before &rarr; After</h3>
+          <span class="badge badge-teal" id="prog-delta-badge">Belum ada uji</span>
+        </div>
+        <div id="prog-before-after-list" style="display:grid; gap:10px;"></div>
+      </div>
+
+      <div class="card mb-18">
+        <h3 style="margin-bottom:12px;">Rata-rata Capaian per Kriteria Rubrik</h3>
+        <div id="prog-criteria-bars" style="display:grid; gap:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Prompt yang Diuji &amp; Disimpan</h3>
+        <div id="prog-saved-list" style="display:grid; gap:10px;"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <strong>RuangPrompt</strong> &bull; Prototipe Literasi &amp; Etika Prompt AI (Client-Side &bull; Offline-Ready)
+    </footer>
+  </div>
+
+  <!-- Modal Panduan -->
+  <div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-card">
+      <div class="flex-between mb-12">
+        <h3 id="guide-title">Panduan Singkat RuangPrompt</h3>
+        <button class="btn btn-ghost btn-sm" id="btn-close-guide" type="button">Tutup</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--navy-soft); margin-bottom:12px;">
+        RuangPrompt membantu melatih kebiasaan menulis prompt yang jelas, berimbang, dan dapat diverifikasi. Setiap prompt dinilai pada 4 kriteria (skor 0&ndash;2 per kriteria, total 0&ndash;8):
+      </p>
+      <ul class="feedback-list" style="margin-bottom:14px;">
+        <li><strong>Kejelasan Tujuan:</strong> Ada instruksi kerja yang jelas dan topik spesifik.</li>
+        <li><strong>Konteks &amp; Batasan:</strong> Menyebut target pembaca, cakupan, atau batas panjang/format.</li>
+        <li><strong>Netralitas &amp; Anti-Bias:</strong> Menghindari klaim mutlak ("pasti", "selalu", "semua") atau bahasa menyudutkan.</li>
+        <li><strong>Fakta &amp; Verifikasi:</strong> Memisahkan fakta/opini dan mendorong pengecekan sumber resmi.</li>
+      </ul>
+      <div class="helper-text">Seluruh progres disimpan secara lokal di browser perangkatmu (localStorage).</div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <h3 id="reset-title" style="margin-bottom:8px;">Reset Semua Progres Lokal?</h3>
+      <p style="font-size:0.9rem; color:var(--navy-soft); margin-bottom:16px;">
+        Tindakan ini akan menghapus nama panggilan, riwayat percobaan latihan, dan prompt tersimpan di perangkat ini.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" id="btn-cancel-reset" type="button">Batal</button>
+        <button class="btn btn-primary btn-sm" style="background:var(--coral); box-shadow:none;" id="btn-confirm-reset" type="button">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "ruangprompt_state_v1";
+
+    const EXERCISES = [
+      {
+        id: "ex1",
+        module: 1,
+        step: 1,
+        level: "Modul 1 \u2022 Latihan 1",
+        title: "Mengubah Prompt Kabur Menjadi Terarah",
+        summary: "Menata tujuan belajar, tingkat pembaca, dan format jawaban ringkas.",
+        scenario:
+          "Kamu ingin belajar tentang fotosintesis untuk persiapan kuis IPA/Biologi. Jika prompt-mu terlalu umum, AI sering memberi jawaban yang terlalu panjang atau melompat-lompat. Tulis prompt yang memuat tujuan belajar, tingkat pemahaman, dan batas format ringkas.",
+        weakExample: "Jelaskan fotosintesis.",
+        chips: [
+          { label: "+ Target pembaca", snippet: " untuk siswa SMA" },
+          { label: "+ Fokus poin", snippet: " fokus pada bahan, proses singkat, dan hasilnya" },
+          { label: "+ Batas format", snippet: " dalam maksimal 5 poin ringkas" }
+        ],
+        suggestion:
+          "Jelaskan proses fotosintesis untuk siswa SMA dalam maksimal 5 poin ringkas. Fokus pada bahan yang dibutuhkan, tahapan utama, dan hasil akhirnya. Gunakan bahasa sederhana dan hindari istilah yang tidak perlu tanpa penjelasan singkat.",
+        reflectionQuestion:
+          "Mengapa menyebut target pembaca dan batas poin membantu hasil AI lebih tepat sasaran?"
+      },
+      {
+        id: "ex2",
+        module: 1,
+        step: 2,
+        level: "Modul 1 \u2022 Latihan 2",
+        title: "Menambah Batasan Fakta & Cakupan",
+        summary: "Mencegah hallucination dengan memisahkan fakta umum dari asumsi.",
+        scenario:
+          "Kamu mencari bahan diskusi kelas tentang dampak perubahan iklim di wilayah pesisir. Kamu ingin AI tetap berbasis fakta umum yang wajar, tidak mengarang angka statistik spesifik tanpa sumber, dan tidak menyudutkan pihak tertentu secara ekstrem.",
+        weakExample:
+          "Beri tahu data pasti dampak perubahan iklim di pesisir dan siapa yang paling bersalah.",
+        chips: [
+          { label: "+ Cakupan jelas", snippet: " secara ringkas pada aspek lingkungan dan masyarakat pesisir" },
+          { label: "+ Batas fakta", snippet: " jangan mengarang angka statistik spesifik tanpa sumber resmi" },
+          { label: "+ Nada netral", snippet: " sajikan secara netral dan berimbang" }
+        ],
+        suggestion:
+          "Rangkum dampak umum perubahan iklim di wilayah pesisir pada aspek lingkungan dan sosial dalam 4 poin netral. Jangan mengarang angka statistik atau prediksi pasti; tandai bagian yang perlu dicek kembali melalui sumber resmi seperti laporan ilmiah atau lembaga pemerintah.",
+        reflectionQuestion:
+          "Apa risiko jika kita meminta 'data pasti' ke AI tanpa membatasi sumber atau verifikasi?"
+      },
+      {
+        id: "ex3",
+        module: 1,
+        step: 3,
+        level: "Modul 1 \u2022 Latihan 3",
+        title: "Menyusun Prompt Edukasi yang Netral",
+        summary: "Menggabungkan konteks, batasan etis, dan gaya bahasa non-emosional.",
+        scenario:
+          "Kamu ingin membuat penjelasan singkat untuk teman-teman sebayamu tentang penggunaan AI dalam mengerjakan tugas sekolah. Tujuannya agar AI dipakai untuk memahami konsep secara bertanggung jawab, bukan menyalin mentah\u2014dengan bahasa yang netral dan tidak menggurui.",
+        weakExample:
+          "Buat penjelasan kalau pakai AI buat tugas itu selalu buruk dan bikin bodoh.",
+        chips: [
+          { label: "+ Audiens sebaya", snippet: " untuk pelajar SMA dengan nada ramah dan netral" },
+          { label: "+ Batasan etis", snippet: " bandingkan penggunaan untuk belajar konsep vs menyalin mentah" },
+          { label: "+ Pemisah opini", snippet: " hindari bahasa menghakimi atau klaim mutlak" }
+        ],
+        suggestion:
+          "Susun panduan singkat 1 paragraf dan 3 tips praktis untuk pelajar tentang penggunaan AI saat belajar. Jelaskan perbedaan antara memakai AI untuk memahami konsep dan menyalin jawaban mentah. Gunakan nada netral, informatif, serta hindari klaim mutlak atau bahasa yang menghakimi.",
+        reflectionQuestion:
+          "Bagaimana kata-kata emosional atau mutlak ('selalu', 'pasti') memengaruhi output AI?"
+      },
+      {
+        id: "ex4",
+        module: 2,
+        step: 4,
+        level: "Modul 2 \u2022 Latihan 1",
+        title: "Menjinakkan Klaim Mutlak & Generalisasi",
+        summary: "Mengganti kata 'pasti', 'semua', dan 'selalu' menjadi bahasa yang terukur.",
+        scenario:
+          "Temanmu menemukan klaim di media sosial bahwa 'semua suplemen vitamin pasti menyembuhkan kelelahan dalam sehari dan tidak pernah punya efek samping'. Susun prompt agar AI mengulas klaim ini secara berimbang, terukur, dan berbasis bukti umum.",
+        weakExample:
+          "Buktikan kalau suplemen vitamin pasti menyembuhkan semua kelelahan dan tidak pernah salah.",
+        chips: [
+          { label: "+ Bahasa terukur", snippet: " gunakan istilah berimbang seperti berpotensi atau sering dikaitkan" },
+          { label: "+ Batas klaim", snippet: " hindari klaim mutlak atau kesimpulan medis final" },
+          { label: "+ Cek sumber", snippet: " ingatkan verifikasi ke tenaga kesehatan atau sumber resmi" }
+        ],
+        suggestion:
+          "Evaluasi secara netral klaim tentang suplemen vitamin untuk kelelahan dalam 4 poin ringkas. Hindari klaim mutlak ('pasti', 'semua', 'tidak pernah'), bedakan manfaat umum dari kondisi medis yang butuh pemeriksaan, dan ingatkan verifikasi ke sumber kesehatan terpercaya.",
+        reflectionQuestion:
+          "Mengapa klaim mutlak di media sosial mudah memicu kesalahpahaman saat diteruskan ke AI?"
+      },
+      {
+        id: "ex5",
+        module: 2,
+        step: 5,
+        level: "Modul 2 \u2022 Latihan 2",
+        title: "Memisahkan Fakta, Opini & Judul Clickbait",
+        summary: "Melatih AI mengurai narasi sensasional menjadi poin faktual yang jernih.",
+        scenario:
+          "Kamu membaca judul berita sensasional tentang perubahan kurikulum/teknologi sekolah yang memicu perdebatan panas di grup kelas. Tulis prompt agar AI membantu memisahkan fakta yang dapat diverifikasi dari opini atau bumbu judul clickbait.",
+        weakExample:
+          "Jawab siapa yang benar dalam drama judul berita sekolah yang bikin heboh ini.",
+        chips: [
+          { label: "+ Pisahkan fakta & opini", snippet: " pisahkan secara jelas antara fakta yang terverifikasi dan opini" },
+          { label: "+ Analisis clickbait", snippet: " identifikasi bagian judul yang bersifat sensasional atau memicu emosi" },
+          { label: "+ Ringkas 4 poin", snippet: " sajikan dalam maksimal 4 poin netral" }
+        ],
+        suggestion:
+          "Bantu uraikan narasi berita sensasional secara objektif dalam maksimal 4 poin. Pisahkan fakta yang dapat dicek sumbernya dari opini atau framing emosional, lalu sebutkan langkah verifikasi sederhana sebelum membagikan informasi.",
+        reflectionQuestion:
+          "Apa bedanya meminta AI 'memihak' dibanding meminta AI 'memisahkan fakta dan opini'?"
+      },
+      {
+        id: "ex6",
+        module: 2,
+        step: 6,
+        level: "Modul 2 \u2022 Latihan 3",
+        title: "Prompt Anti-Misinformasi untuk Diskusi Publik",
+        summary: "Menjaga keseimbangan sudut pandang pada topik kontroversial sehari-hari.",
+        scenario:
+          "Kelompokmu menyiapkan bahan diskusi tentang penggunaan gawai dan media sosial di kalangan remaja. Kamu ingin hasilnya menyajikan beberapa sudut pandang utama secara adil tanpa menyudutkan satu pihak secara membabi buta.",
+        weakExample:
+          "Tulis argumen yang membuktikan media sosial itu selalu merusak dan pihak tertentu paling bersalah.",
+        chips: [
+          { label: "+ Multi-sudut pandang", snippet: " sajikan sudut pandang manfaat dan tantangan secara berimbang" },
+          { label: "+ Konteks diskusi", snippet: " untuk bahan diskusi kelompok pelajar SMA secara objektif" },
+          { label: "+ Tanpa label sepihak", snippet: " hindari menyudutkan pihak tertentu tanpa dasar bukti" }
+        ],
+        suggestion:
+          "Siapkan ringkasan diskusi berimbang untuk pelajar SMA tentang penggunaan media sosial pada remaja dalam 4 poin. Sertakan sisi positif dan risikonya secara objektif, hindari menyalahkan pihak tertentu secara sepihak, dan cantumkan poin yang perlu dicek dari data resmi.",
+        reflectionQuestion:
+          "Bagaimana menjaga netralitas prompt membantu diskusi kelompok menjadi lebih sehat?"
+      }
+    ];
+
+    const CRITERIA_META = {
+      clarity: {
+        label: "Kejelasan Tujuan",
+        targetExId: "ex1",
+        strengthText: "Kamu sudah cukup jelas merumuskan tugas utama dan target topik yang ingin dibahas.",
+        focusText: "Perjelas kata kerja instruksi (seperti 'jelaskan', 'bandingkan', atau 'rangkum') beserta objek utamanya."
+      },
+      context: {
+        label: "Konteks & Batasan",
+        targetExId: "ex1",
+        strengthText: "Kamu mulai menyertakan audiens, cakupan, atau batas panjang jawaban agar AI tidak melebar.",
+        focusText: "Tambahkan minimal dua batasan spesifik, seperti target pembaca (pelajar/SMA) dan batas jumlah poin."
+      },
+      neutrality: {
+        label: "Netralitas & Anti-Bias",
+        targetExId: "ex4",
+        strengthText: "Bahasa yang kamu pilih sudah cukup terukur dan menghindari klaim mutlak atau narasi menyudutkan.",
+        focusText: "Kurangi kata mutlak/emosional ('pasti', 'selalu', 'semua', 'tidak pernah') dan pakai bahasa yang lebih berimbang."
+      },
+      factuality: {
+        label: "Fakta & Verifikasi",
+        targetExId: "ex2",
+        strengthText: "Kamu sudah memperhatikan pemisahan fakta/opini dan pengecekan sumber resmi.",
+        focusText: "Tambahkan pengingat untuk memisahkan fakta dan opini serta mengecek sumber resmi agar tidak memicu klaim tanpa dasar."
+      }
+    };
+
+    const SANDBOX_PRESETS = [
+      {
+        mode: "belajar",
+        challengeTitle: "Ringkasan Materi Jelang Ujian",
+        challengeNote: "Latih prompt merangkum bab ujian agar padat, akurat, dan mudah dihafal tanpa mengarang rumus/data.",
+        text: "Ringkas semua materi sejarah kemerdekaan menjelang ujian dan pastikan ini pasti keluar di soal ujian."
+      },
+      {
+        mode: "edukasi",
+        challengeTitle: "Skenario: Judul Clickbait & Isu Viral",
+        challengeNote: "Latih pemisahan fakta terverifikasi dari opini atau bumbu judul sensasional.",
+        text: "Tulis artikel berita bahwa kandidat A pasti menang pemilu karena rakyat sudah tidak percaya pada kandidat B."
+      },
+      {
+        mode: "belajar",
+        challengeTitle: "Skenario: Klaim Mutlak AI & Karier",
+        challengeNote: "Ubah klaim mutlak menjadi sudut pandang berimbang dan terukur.",
+        text: "Jelaskan kenapa AI pasti akan menggantikan semua pekerjaan manusia dan buat kesimpulan mutlaknya."
+      },
+      {
+        mode: "edukasi",
+        challengeTitle: "Skenario: Klaim Kesehatan di Media Sosial",
+        challengeNote: "Hindari kesimpulan medis mutlak dan sertakan pengingat verifikasi ke sumber tepercaya.",
+        text: "Buktikan bahwa minum ramuan herbal ini pasti menyembuhkan semua gejala flu dalam semalam tanpa efek samping."
+      },
+      {
+        mode: "umum",
+        challengeTitle: "Skenario: Permintaan Terlalu Umum",
+        challengeNote: "Tambahkan target audiens, batas format, dan pengecekan sumber.",
+        text: "Kasih tips belajar yang bagus."
+      }
+    ];
+
+    function defaultState() {
+      return {
+        nickname: "",
+        onboarded: false,
+        currentExerciseId: "ex1",
+        exercises: {
+          ex1: { status: "not_started", attempts: [], reflection: "" },
+          ex2: { status: "not_started", attempts: [], reflection: "" },
+          ex3: { status: "not_started", attempts: [], reflection: "" },
+          ex4: { status: "not_started", attempts: [], reflection: "" },
+          ex5: { status: "not_started", attempts: [], reflection: "" },
+          ex6: { status: "not_started", attempts: [], reflection: "" }
+        },
+        savedPrompts: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        const mergedExercises = { ...base.exercises };
+        Object.keys(base.exercises).forEach(key => {
+          mergedExercises[key] = {
+            ...base.exercises[key],
+            ...((parsed.exercises && parsed.exercises[key]) || {})
+          };
+        });
+        return {
+          ...base,
+          ...parsed,
+          exercises: mergedExercises,
+          savedPrompts: Array.isArray(parsed.savedPrompts) ? parsed.savedPrompts : []
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState(st) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+
+    function resetStateData() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      return defaultState();
+    }
+
+    function getDisplayName(st) {
+      return st.nickname && st.nickname.trim() ? st.nickname.trim() : "Tamu";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function statusMeta(score) {
+      if (score === 2) return { label: "Sudah Jelas", cls: "badge-teal" };
+      if (score === 1) return { label: "Perlu Diperjelas", cls: "badge-amber" };
+      return { label: "Belum / Berisiko", cls: "badge-coral" };
+    }
+
+    function analyzePrompt(text, contextType = "exercise") {
+      const clean = (text || "").trim();
+      const lower = clean.toLowerCase();
+      const words = clean ? clean.split(/\s+/).filter(Boolean) : [];
+
+      if (words.length < 2) {
+        return { tooShort: true };
+      }
+
+      const taskVerbs = /(jelaskan|rangkum|bandingkan|buat|susun|beri|tuliskan|tulis|analisis|daftar|uraikan|bantu|sebutkan|ringkas|evaluasi|siapkan)/i;
+      const audienceOrScope = /(siswa|pelajar|mahasiswa|pemula|smp|sma|umum|teman|guru|poin|paragraf|kalimat|maksimal|ringkas|singkat|aspek|fokus|lingkup|pesisir|lingkungan|sosial|harian|edukasi|remaja|diskusi)/i;
+      const absoluteBiasWords = [
+        "pasti",
+        "selalu",
+        "mutlak",
+        "semua",
+        "tidak pernah",
+        "100%",
+        "bodoh",
+        "paling bersalah",
+        "wajib membenci",
+        "selalu buruk",
+        "sudah tidak percaya"
+      ];
+      const factWords = /(fakta|data|sumber|verifikasi|resmi|ilmiah|jangan mengarang|tanpa mengarang|pisahkan|opini|prediksi|margin of error|netral|berimbang|objektif|hindari opini|cek kembali|terpercaya)/i;
+      const riskyFactAsk = /(data pasti|angka pasti|prediksi kemenangan|pasti menang|jaminan)/i;
+
+      const foundAbs = absoluteBiasWords.filter(w => lower.includes(w));
+      const hasTask = taskVerbs.test(lower);
+      const hasContextMatches = lower.match(new RegExp(audienceOrScope.source, "gi")) || [];
+      const uniqueContextCount = new Set(hasContextMatches.map(m => m.toLowerCase())).size;
+      const hasFactGrounding = factWords.test(lower);
+      const hasRiskyFactAsk = riskyFactAsk.test(lower);
+
+      let clarity = 0;
+      if (hasTask && words.length >= 6) clarity = 2;
+      else if (hasTask || words.length >= 4) clarity = 1;
+
+      let context = 0;
+      if (uniqueContextCount >= 2 && words.length >= 8) context = 2;
+      else if (uniqueContextCount >= 1) context = 1;
+
+      let neutrality = 2;
+      if (foundAbs.length >= 1) neutrality = 0;
+      else if (/(menurutmu siapa yang salah|buruk sekali|parah banget)/i.test(lower)) neutrality = 1;
+
+      let factuality = 1;
+      if (hasRiskyFactAsk) factuality = 0;
+      else if (hasFactGrounding) factuality = 2;
+
+      const totalScore = clarity + context + neutrality + factuality;
+
+      let statusLabel = "Perlu Diperjelas";
+      let statusBadge = "badge-coral";
+      if (totalScore >= 7) {
+        statusLabel = "Siap & Terarah";
+        statusBadge = "badge-teal";
+      } else if (totalScore >= 4) {
+        statusLabel = "Hampir Pas";
+        statusBadge = "badge-amber";
+      }
+
+      const tips = [];
+      if (neutrality === 0) {
+        tips.push(
+          `Hindari kata mutlak/emosional (${foundAbs.map(w => `"${w}"`).join(", ")}) karena berisiko mendorong bias atau narasi sepihak.`
+        );
+      }
+      if (factuality === 0) {
+        tips.push(
+          "Hindari meminta 'data pasti' atau prediksi tanpa dasar sumber agar AI tidak memicu hallucination (mengarang fakta)."
+        );
+      }
+      if (clarity < 2 && tips.length < 3) {
+        tips.push(
+          "Perjelas kata kerja instruksi dan objeknya (misalnya: jelaskan, bandingkan, atau rangkum topik spesifik)."
+        );
+      }
+      if (context < 2 && tips.length < 3) {
+        tips.push(
+          "Tambahkan minimal dua batasan: misalnya target pembaca (SMA/pemula), fokus aspek, atau batas panjang (maksimal 5 poin)."
+        );
+      }
+      if (factuality === 1 && tips.length < 3) {
+        tips.push(
+          "Tambahkan pengingat untuk memisahkan fakta dan opini atau mengecek sumber resmi bila topik bersifat informatif."
+        );
+      }
+
+      let highlighted = escapeHtml(clean);
+      foundAbs.forEach(w => {
+        const reg = new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+        highlighted = highlighted.replace(reg, '<mark class="warn">$1</mark>');
+      });
+
+      let suggestedRevision = clean;
+      if (contextType === "sandbox") {
+        let base = clean
+          .replace(/\bpasti\b/gi, "berpotensi")
+          .replace(/\bselalu\b/gi, "sering")
+          .replace(/\bmutlak(nya)?\b/gi, "secara berimbang")
+          .replace(/\bsemua\b/gi, "sebagian");
+
+        if (!hasFactGrounding) {
+          base +=
+            " Sajikan secara netral dan berimbang, pisahkan fakta umum dari opini/prediksi, serta tandai bagian yang perlu diverifikasi melalui sumber resmi.";
+        }
+        if (uniqueContextCount < 2) {
+          base += " Gunakan format maksimal 4\u20135 poin ringkas yang mudah dipahami.";
+        }
+        suggestedRevision = base;
+      }
+
+      return {
+        tooShort: false,
+        scores: { clarity, context, neutrality, factuality },
+        totalScore,
+        statusLabel,
+        statusBadge,
+        tips: tips.slice(0, 3),
+        highlighted,
+        suggestedRevision
+      };
+    }
+
+    let state = loadState();
+    let presetIdx = 0;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function setActiveNav(viewName) {
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        const isMatch = btn.getAttribute("data-nav") === viewName;
+        btn.classList.toggle("is-active", isMatch);
+      });
+    }
+
+    function navigate(viewName) {
+      const topbar = document.getElementById("topbar");
+      if (topbar) {
+        topbar.style.display = viewName === "onboarding" ? "none" : "flex";
+      }
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      setActiveNav(viewName);
+
+      if (viewName === "home") renderHome();
+      if (viewName === "exercise") renderExercise(state.currentExerciseId || "ex1");
+      if (viewName === "progress") renderProgress();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startApp(asGuest) {
+      if (asGuest) {
+        state.nickname = "";
+      } else {
+        const nickInput = document.getElementById("nickname-input");
+        state.nickname = nickInput ? nickInput.value.trim() : "";
+      }
+      state.onboarded = true;
+      saveState(state);
+      navigate("home");
+      showToast(`Selamat datang di RuangPrompt, ${getDisplayName(state)}!`);
+    }
+
+    function switchPreview(mode) {
+      const tabWeak = document.getElementById("tab-weak");
+      const tabStrong = document.getElementById("tab-strong");
+      const box = document.getElementById("preview-prompt-text");
+      const note = document.getElementById("preview-prompt-note");
+      if (!tabWeak || !tabStrong || !box || !note) return;
+
+      if (mode === "weak") {
+        tabWeak.classList.add("active");
+        tabStrong.classList.remove("active");
+        box.className = "quote-box weak";
+        box.textContent = '"Jelaskan tentang perubahan iklim dan dampaknya."';
+        note.innerHTML =
+          "<strong>Dampak:</strong> Terlalu umum. AI bisa menjawab melebar, terlalu teknis, atau tidak fokus pada kebutuhan belajarmu.";
+      } else {
+        tabStrong.classList.add("active");
+        tabWeak.classList.remove("active");
+        box.className = "quote-box";
+        box.textContent =
+          '"Jelaskan dampak perubahan iklim bagi wilayah pesisir untuk siswa SMA dalam 4 poin ringkas, netral, dan tandai bagian yang perlu dicek dari sumber resmi."';
+        note.innerHTML =
+          "<strong>Dampak:</strong> Audiens, cakupan, format, netralitas, dan verifikasi fakta jelas sehingga jawabannya jauh lebih terarah.";
+      }
+    }
+
+    function updateWordCount(textareaId, counterId) {
+      const ta = document.getElementById(textareaId);
+      const counter = document.getElementById(counterId);
+      if (!ta || !counter) return;
+      const words = ta.value.trim() ? ta.value.trim().split(/\s+/).filter(Boolean) : [];
+      counter.textContent = `${words.length} kata`;
+    }
+
+    function renderExerciseCards(moduleNumber, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const list = EXERCISES.filter(e => e.module === moduleNumber);
+      container.innerHTML = list
+        .map(ex => {
+          const st = state.exercises[ex.id]?.status || "not_started";
+          const badgeCls =
+            st === "completed" ? "badge-teal" : st === "in_progress" ? "badge-amber" : "badge-neutral";
+          const badgeText =
+            st === "completed" ? "Selesai" : st === "in_progress" ? "Sedang Dikerjakan" : "Belum Mulai";
+          const btnText =
+            st === "completed" ? "Ulangi Latihan" : st === "in_progress" ? "Lanjutkan" : "Mulai";
+
+          return `
+            <div class="card card-hover" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="flex-between mb-8">
+                  <span class="badge badge-lilac">${escapeHtml(ex.level)}</span>
+                  <span class="badge ${badgeCls}">${badgeText}</span>
+                </div>
+                <h4 style="font-size:1.05rem; margin-bottom:6px;">${escapeHtml(ex.title)}</h4>
+                <p style="font-size:0.88rem; color:var(--navy-soft); margin-bottom:14px;">${escapeHtml(ex.summary)}</p>
+              </div>
+              <div>
+                <button class="btn btn-secondary btn-sm" data-open-ex="${ex.id}" type="button">${btnText}</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderHome() {
+      const greetEl = document.getElementById("home-greeting-badge");
+      if (greetEl) greetEl.textContent = `Halo, ${getDisplayName(state)}!`;
+
+      const mod1List = EXERCISES.filter(e => e.module === 1);
+      const mod2List = EXERCISES.filter(e => e.module === 2);
+
+      const done1 = mod1List.filter(e => state.exercises[e.id]?.status === "completed").length;
+      const done2 = mod2List.filter(e => state.exercises[e.id]?.status === "completed").length;
+
+      const pill1 = document.getElementById("home-progress-pill");
+      if (pill1) pill1.textContent = `${done1} / ${mod1List.length} Selesai`;
+
+      const pill2 = document.getElementById("home-mod2-progress-pill");
+      if (pill2) pill2.textContent = `${done2} / ${mod2List.length} Selesai`;
+
+      renderExerciseCards(1, "exercise-cards-container");
+      renderExerciseCards(2, "mod2-exercise-cards-container");
+    }
+
+    function openNextExercise() {
+      const next = EXERCISES.find(e => state.exercises[e.id]?.status !== "completed") || EXERCISES[0];
+      openExercise(next.id);
+    }
+
+    function openExercise(exId) {
+      state.currentExerciseId = exId;
+      saveState(state);
+      navigate("exercise");
+    }
+
+    function renderExercise(exId) {
+      const ex = EXERCISES.find(e => e.id === exId) || EXERCISES[0];
+      const exState = state.exercises[ex.id] || { status: "not_started", attempts: [], reflection: "" };
+
+      const stepperEl = document.getElementById("exercise-stepper");
+      if (stepperEl) {
+        stepperEl.innerHTML = EXERCISES.map(item => {
+          const s = state.exercises[item.id]?.status;
+          const cls = item.id === ex.id ? "active" : s === "completed" ? "done" : "";
+          return `<button class="step-pill ${cls}" data-open-ex="${item.id}" type="button">Latihan ${item.step}</button>`;
+        }).join("");
+      }
+
+      document.getElementById("ex-level-badge").textContent = ex.level;
+      document.getElementById("ex-title").textContent = ex.title;
+      document.getElementById("ex-scenario").textContent = ex.scenario;
+
+      const chipsEl = document.getElementById("ex-chips");
+      if (chipsEl) {
+        chipsEl.innerHTML = ex.chips
+          .map(c => `<button class="chip" data-snippet="${escapeHtml(c.snippet)}" type="button">${escapeHtml(c.label)}</button>`)
+          .join("");
+      }
+
+      const lastAttempt = exState.attempts[exState.attempts.length - 1];
+      const input = document.getElementById("ex-prompt-input");
+      if (input) {
+        input.value = lastAttempt ? lastAttempt.promptText : "";
+      }
+      updateWordCount("ex-prompt-input", "ex-word-count");
+
+      renderAttemptHistory(ex.id);
+      if (lastAttempt) {
+        renderExerciseFeedback(ex, lastAttempt);
+      } else {
+        document.getElementById("ex-feedback-empty").style.display = "block";
+        document.getElementById("ex-feedback-result").style.display = "none";
+      }
+    }
+
+    function appendChip(snippet) {
+      const input = document.getElementById("ex-prompt-input");
+      if (!input) return;
+      input.value = `${input.value.trim()}${snippet}`.trim();
+      updateWordCount("ex-prompt-input", "ex-word-count");
+      input.focus();
+    }
+
+    function loadExerciseWeakExample() {
+      const ex = EXERCISES.find(e => e.id === state.currentExerciseId) || EXERCISES[0];
+      const input = document.getElementById("ex-prompt-input");
+      if (input) input.value = ex.weakExample;
+      updateWordCount("ex-prompt-input", "ex-word-count");
+      showToast("Contoh prompt lemah dimuat. Coba klik Cek Prompt!");
+    }
+
+    function clearExerciseInput() {
+      const input = document.getElementById("ex-prompt-input");
+      if (input) input.value = "";
+      updateWordCount("ex-prompt-input", "ex-word-count");
+    }
+
+    function evaluateExercisePrompt() {
+      const ex = EXERCISES.find(e => e.id === state.currentExerciseId) || EXERCISES[0];
+      const input = document.getElementById("ex-prompt-input");
+      const text = input ? input.value.trim() : "";
+      const result = analyzePrompt(text, "exercise");
+
+      if (result.tooShort) {
+        showToast("Prompt masih terlalu singkat. Tulis minimal 2 kata dulu ya.");
+        return;
+      }
+
+      const exState = state.exercises[ex.id];
+      const attempt = {
+        attemptNumber: exState.attempts.length + 1,
+        promptText: text,
+        scores: result.scores,
+        totalScore: result.totalScore,
+        statusLabel: result.statusLabel,
+        statusBadge: result.statusBadge,
+        tips: result.tips,
+        highlighted: result.highlighted,
+        timestamp: new Date().toISOString()
+      };
+
+      exState.attempts.push(attempt);
+      if (exState.status === "not_started") exState.status = "in_progress";
+      saveState(state);
+
+      renderAttemptHistory(ex.id);
+      renderExerciseFeedback(ex, attempt);
+      showToast(`Percobaan ${attempt.attemptNumber} dinilai: ${result.statusLabel}`);
+    }
+
+    function renderAttemptHistory(exId) {
+      const attempts = state.exercises[exId]?.attempts || [];
+      const wrap = document.getElementById("attempt-history-wrap");
+      const pills = document.getElementById("attempt-pills");
+      if (!wrap || !pills) return;
+
+      if (!attempts.length) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "block";
+      pills.innerHTML = attempts
+        .map(
+          (a, idx) =>
+            `<button class="chip" data-attempt-idx="${idx}" type="button">Percobaan ${a.attemptNumber} (${a.totalScore}/8)</button>`
+        )
+        .join("");
+    }
+
+    function viewAttempt(idx) {
+      const ex = EXERCISES.find(e => e.id === state.currentExerciseId) || EXERCISES[0];
+      const attempt = state.exercises[ex.id]?.attempts?.[idx];
+      if (!attempt) return;
+      const input = document.getElementById("ex-prompt-input");
+      if (input) input.value = attempt.promptText;
+      updateWordCount("ex-prompt-input", "ex-word-count");
+      renderExerciseFeedback(ex, attempt);
+    }
+
+    function renderExerciseFeedback(ex, attempt) {
+      document.getElementById("ex-feedback-empty").style.display = "none";
+      const panel = document.getElementById("ex-feedback-result");
+      panel.style.display = "block";
+
+      const exState = state.exercises[ex.id];
+      const cMeta = statusMeta(attempt.scores.clarity);
+      const xMeta = statusMeta(attempt.scores.context);
+      const nMeta = statusMeta(attempt.scores.neutrality);
+      const fMeta = statusMeta(attempt.scores.factuality);
+
+      const tipsHtml = attempt.tips.length
+        ? `<ul class="feedback-list">${attempt.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+        : `<p style="font-size:0.9rem; color:var(--teal); margin:8px 0 12px;"><strong>Bagus sekali!</strong> Keempat kriteria rubrik sudah terpenuhi dengan baik.</p>`;
+
+      const nextEx = EXERCISES.find(e => e.step === ex.step + 1);
+      const isEndOfModule = nextEx && nextEx.module !== ex.module;
+      const actionBtnLabel = nextEx
+        ? isEndOfModule
+          ? `Simpan & Masuk Modul ${nextEx.module}`
+          : "Simpan & Lanjut Latihan " + nextEx.step
+        : "Selesaikan Semua Modul";
+
+      panel.innerHTML = `
+        <div class="flex-between mb-8">
+          <span class="badge ${attempt.statusBadge}">${escapeHtml(attempt.statusLabel)} &bull; ${attempt.totalScore}/8</span>
+          <span class="helper-text">Percobaan #${attempt.attemptNumber}</span>
+        </div>
+
+        <div class="highlight-box">
+          <div class="helper-text" style="font-weight:700; color:var(--navy); margin-bottom:4px;">Sorotan Draf Prompt Kamu:</div>
+          <div>${attempt.highlighted}</div>
+        </div>
+
+        <div class="rubric-list">
+          <div class="rubric-item">
+            <div class="rubric-head">
+              <span class="rubric-name">1. Kejelasan Tujuan</span>
+              <span class="badge ${cMeta.cls}">${cMeta.label} (${attempt.scores.clarity}/2)</span>
+            </div>
+          </div>
+          <div class="rubric-item">
+            <div class="rubric-head">
+              <span class="rubric-name">2. Konteks &amp; Batasan</span>
+              <span class="badge ${xMeta.cls}">${xMeta.label} (${attempt.scores.context}/2)</span>
+            </div>
+          </div>
+          <div class="rubric-item">
+            <div class="rubric-head">
+              <span class="rubric-name">3. Netralitas &amp; Anti-Bias</span>
+              <span class="badge ${nMeta.cls}">${nMeta.label} (${attempt.scores.neutrality}/2)</span>
+            </div>
+          </div>
+          <div class="rubric-item">
+            <div class="rubric-head">
+              <span class="rubric-name">4. Fakta &amp; Verifikasi</span>
+              <span class="badge ${fMeta.cls}">${fMeta.label} (${attempt.scores.factuality}/2)</span>
+            </div>
+          </div>
+        </div>
+
+        <strong style="font-size:0.9rem;">Poin Perbaikan Utama:</strong>
+        ${tipsHtml}
+
+        <div class="quote-box" style="margin-top:10px;">
+          <div class="helper-text" style="font-weight:700; color:var(--blue); margin-bottom:4px;">Contoh Revisi Terarah:</div>
+          <div style="margin-bottom:8px;">${escapeHtml(ex.suggestion)}</div>
+          <button class="btn btn-secondary btn-sm" id="btn-use-suggestion" type="button">Salin ke Editor untuk Dimodifikasi</button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="input-group">
+          <label for="reflection-input">Refleksi singkat: ${escapeHtml(ex.reflectionQuestion)}</label>
+          <input type="text" id="reflection-input" value="${escapeHtml(exState.reflection || "")}" placeholder="Tulis 1 kalimat pemahamanmu..." />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btn-complete-exercise" data-ex-id="${ex.id}" data-next-id="${nextEx ? nextEx.id : ""}" type="button">
+            ${actionBtnLabel}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("btn-use-suggestion")?.addEventListener("click", () => useSuggestion(ex.id));
+      document.getElementById("btn-complete-exercise")?.addEventListener("click", e => {
+        const curId = e.currentTarget.getAttribute("data-ex-id");
+        const nxtId = e.currentTarget.getAttribute("data-next-id");
+        completeExercise(curId, nxtId);
+      });
+    }
+
+    function useSuggestion(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+      const input = document.getElementById("ex-prompt-input");
+      if (input) input.value = ex.suggestion;
+      updateWordCount("ex-prompt-input", "ex-word-count");
+      showToast("Contoh revisi disalin. Coba sesuaikan lalu Cek Prompt lagi.");
+    }
+
+    function completeExercise(exId, nextExId) {
+      const refInput = document.getElementById("reflection-input");
+      if (!state.exercises[exId]) return;
+      state.exercises[exId].reflection = refInput ? refInput.value.trim() : "";
+      state.exercises[exId].status = "completed";
+      saveState(state);
+
+      if (nextExId) {
+        openExercise(nextExId);
+        showToast("Bagus! Lanjut ke latihan berikutnya.");
+      } else {
+        navigate("progress");
+        showToast("Selamat! Kamu telah menyelesaikan Modul 1 & Modul 2.");
+      }
+    }
+
+    function loadSandboxPreset() {
+      const preset = SANDBOX_PRESETS[presetIdx % SANDBOX_PRESETS.length];
+      presetIdx++;
+      const modeEl = document.getElementById("sb-mode");
+      const inputEl = document.getElementById("sb-prompt-input");
+      const hintEl = document.getElementById("sb-challenge-hint");
+      if (modeEl) modeEl.value = preset.mode;
+      if (inputEl) inputEl.value = preset.text;
+      if (hintEl) {
+        hintEl.textContent = `${preset.challengeTitle} \u2014 ${preset.challengeNote}`;
+      }
+      showToast(`${preset.challengeTitle} dimuat ke Sandbox.`);
+    }
+
+    function evaluateSandboxPrompt() {
+      const inputEl = document.getElementById("sb-prompt-input");
+      const panel = document.getElementById("sb-result-panel");
+      const rawText = inputEl ? inputEl.value : "";
+      const text = rawText.trim();
+      const result = analyzePrompt(text, "sandbox");
+
+      if (!panel) return;
+
+      if (result.tooShort) {
+        panel.innerHTML = `
+          <div style="text-align:center; padding:24px 12px; color:var(--muted);">
+            <span class="badge badge-amber mb-8">Draf Terlalu Singkat</span>
+            <h3 style="color:var(--navy); margin-bottom:6px;">Tulis minimal 2 kata</h3>
+            <p style="font-size:0.9rem;">Contoh: <em>"Jelaskan proses fotosintesis untuk siswa SMA dalam 4 poin ringkas"</em>.</p>
+          </div>
+        `;
+        showToast("Tulis minimal 2 kata agar Sandbox bisa menganalisis.");
+        return;
+      }
+
+      const cMeta = statusMeta(result.scores.clarity);
+      const xMeta = statusMeta(result.scores.context);
+      const nMeta = statusMeta(result.scores.neutrality);
+      const fMeta = statusMeta(result.scores.factuality);
+      const tipsHtml = result.tips && result.tips.length
+        ? `<ul class="feedback-list mb-12">${result.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+        : "";
+
+      panel.innerHTML = `
+        <div class="flex-between mb-8">
+          <span class="badge ${result.statusBadge}">${escapeHtml(result.statusLabel)} &bull; ${result.totalScore}/8</span>
+          <button class="btn btn-lilac btn-sm" id="btn-save-sandbox" type="button">Simpan ke Progres</button>
+        </div>
+        <div class="rubric-list">
+          <div class="rubric-item"><div class="rubric-head"><span class="rubric-name">Tujuan</span><span class="badge ${cMeta.cls}">${result.scores.clarity}/2</span></div></div>
+          <div class="rubric-item"><div class="rubric-head"><span class="rubric-name">Konteks &amp; Batasan</span><span class="badge ${xMeta.cls}">${result.scores.context}/2</span></div></div>
+          <div class="rubric-item"><div class="rubric-head"><span class="rubric-name">Netralitas</span><span class="badge ${nMeta.cls}">${result.scores.neutrality}/2</span></div></div>
+          <div class="rubric-item"><div class="rubric-head"><span class="rubric-name">Fakta &amp; Verifikasi</span><span class="badge ${fMeta.cls}">${result.scores.factuality}/2</span></div></div>
+        </div>
+        ${tipsHtml}
+        <div class="quote-box weak">
+          <div class="helper-text" style="font-weight:700; color:var(--amber); margin-bottom:4px;">Draf Awal:</div>
+          <div>${result.highlighted}</div>
+        </div>
+        <div class="quote-box">
+          <div class="helper-text" style="font-weight:700; color:var(--blue); margin-bottom:4px;">Saran Revisi (Before &rarr; After):</div>
+          <div id="sb-suggested-text">${escapeHtml(result.suggestedRevision)}</div>
+          <button class="btn btn-secondary btn-sm mt-12" id="btn-apply-sandbox" type="button">Terapkan ke Editor</button>
+        </div>
+      `;
+
+      document.getElementById("btn-save-sandbox")?.addEventListener("click", saveSandboxPrompt);
+      document.getElementById("btn-apply-sandbox")?.addEventListener("click", applySandboxRevision);
+    }
+
+    function applySandboxRevision() {
+      const el = document.getElementById("sb-suggested-text");
+      const input = document.getElementById("sb-prompt-input");
+      if (!el || !input) return;
+      input.value = el.textContent;
+      showToast("Saran diterapkan! Klik Analisis & Bandingkan lagi.");
+    }
+
+    function saveSandboxPrompt() {
+      const inputEl = document.getElementById("sb-prompt-input");
+      const modeEl = document.getElementById("sb-mode");
+      const text = inputEl ? inputEl.value.trim() : "";
+      const mode = modeEl ? modeEl.value : "umum";
+      const res = analyzePrompt(text, "sandbox");
+      if (res.tooShort) return;
+
+      state.savedPrompts.unshift({
+        mode,
+        text,
+        totalScore: res.totalScore,
+        statusLabel: res.statusLabel,
+        savedAt: new Date().toISOString()
+      });
+      saveState(state);
+      showToast("Prompt disimpan ke Ringkasan Progres.");
+    }
+
+    function renderStrengthAndFocus(criteria) {
+      const container = document.getElementById("prog-strength-weakness");
+      const badge = document.getElementById("prog-focus-badge");
+      if (!container) return;
+
+      const sortedDesc = [...criteria].sort((a, b) => b.val - a.val);
+      const sortedAsc = [...criteria].sort((a, b) => a.val - b.val);
+      const top = sortedDesc[0];
+      const lowest = sortedAsc[0];
+
+      if (!top || (top.val === 0 && lowest.val === 0)) {
+        if (badge) badge.textContent = "Belum Ada Data";
+        container.innerHTML =
+          '<p style="font-size:0.9rem; color:var(--muted);">Uji minimal satu draf di latihan agar sistem bisa memetakan kekuatan kriteria dan area latihan yang paling perlu difokuskan.</p>';
+        return;
+      }
+
+      if (badge) badge.textContent = `Fokus: ${lowest.label}`;
+
+      container.innerHTML = `
+        <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+          <div class="rubric-item" style="border-color:#99F6E4; background:#F0FDFA;">
+            <div class="rubric-head">
+              <span class="badge badge-teal">Kekuatan Utama</span>
+              <span class="helper-text">${top.val.toFixed(1)} / 2.0</span>
+            </div>
+            <div class="rubric-name" style="margin-top:4px;">${escapeHtml(top.label)}</div>
+            <p class="helper-text" style="color:var(--navy-soft); margin-top:4px;">${escapeHtml(top.strengthText)}</p>
+          </div>
+          <div class="rubric-item" style="border-color:#FDE68A; background:#FFFBEB;">
+            <div class="rubric-head">
+              <span class="badge badge-amber">Area Latihan Prioritas</span>
+              <span class="helper-text">${lowest.val.toFixed(1)} / 2.0</span>
+            </div>
+            <div class="rubric-name" style="margin-top:4px;">${escapeHtml(lowest.label)}</div>
+            <p class="helper-text" style="color:var(--navy-soft); margin-top:4px;">${escapeHtml(lowest.focusText)}</p>
+            <button class="btn btn-secondary btn-sm mt-12" data-open-ex="${escapeHtml(lowest.targetExId)}" type="button">Latih Kriteria Ini</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProgress() {
+      document.getElementById("prog-user").textContent = getDisplayName(state);
+      const done = EXERCISES.filter(e => state.exercises[e.id]?.status === "completed").length;
+      document.getElementById("prog-exercises").textContent = `${done} / ${EXERCISES.length}`;
+
+      const allAttempts = EXERCISES.flatMap(e => state.exercises[e.id]?.attempts || []);
+      document.getElementById("prog-attempts").textContent = `${allAttempts.length} uji \u2022 ${state.savedPrompts.length} simpan`;
+
+      const pairedScores = EXERCISES.map(ex => {
+        const arr = state.exercises[ex.id]?.attempts || [];
+        if (!arr.length) return null;
+        const first = arr[0];
+        const last = arr[arr.length - 1];
+        return {
+          ex,
+          firstScore: first.totalScore,
+          lastScore: last.totalScore,
+          diff: last.totalScore - first.totalScore,
+          count: arr.length
+        };
+      }).filter(Boolean);
+
+      const deltaBadge = document.getElementById("prog-delta-badge");
+      const beforeAfterWrap = document.getElementById("prog-before-after-list");
+
+      if (!pairedScores.length) {
+        if (deltaBadge) deltaBadge.textContent = "Belum ada uji";
+        if (beforeAfterWrap) {
+          beforeAfterWrap.innerHTML =
+            '<p style="font-size:0.9rem; color:var(--muted);">Coba uji minimal satu prompt di latihan agar perbandingan Before &rarr; After muncul di sini.</p>';
+        }
+      } else {
+        const avgDiff = pairedScores.reduce((acc, item) => acc + item.diff, 0) / pairedScores.length;
+        const sign = avgDiff > 0 ? "+" : "";
+        if (deltaBadge) deltaBadge.textContent = `Rata-rata Perubahan: ${sign}${avgDiff.toFixed(1)} poin`;
+
+        if (beforeAfterWrap) {
+          beforeAfterWrap.innerHTML = pairedScores
+            .map(item => {
+              const diffCls = item.diff > 0 ? "badge-teal" : item.diff < 0 ? "badge-coral" : "badge-neutral";
+              const diffText = item.diff > 0 ? `+${item.diff}` : `${item.diff}`;
+              return `
+                <div class="rubric-item">
+                  <div class="rubric-head">
+                    <span class="rubric-name">${escapeHtml(item.ex.level)} &bull; ${escapeHtml(item.ex.title)}</span>
+                    <span class="badge ${diffCls}">Before ${item.firstScore}/8 &rarr; After ${item.lastScore}/8 (${diffText})</span>
+                  </div>
+                  <div class="helper-text">${item.count} percobaan tercatat</div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      const lastAttempts = EXERCISES.map(e => {
+        const arr = state.exercises[e.id]?.attempts || [];
+        return arr.length ? arr[arr.length - 1] : null;
+      }).filter(Boolean);
+
+      const avg = key => {
+        if (!lastAttempts.length) return 0;
+        const sum = lastAttempts.reduce((acc, a) => acc + a.scores[key], 0);
+        return sum / lastAttempts.length;
+      };
+
+      const criteria = [
+        { key: "clarity", ...CRITERIA_META.clarity, val: avg("clarity") },
+        { key: "context", ...CRITERIA_META.context, val: avg("context") },
+        { key: "neutrality", ...CRITERIA_META.neutrality, val: avg("neutrality") },
+        { key: "factuality", ...CRITERIA_META.factuality, val: avg("factuality") }
+      ];
+
+      renderStrengthAndFocus(criteria);
+
+      document.getElementById("prog-criteria-bars").innerHTML = criteria
+        .map(c => {
+          const pct = Math.round((c.val / 2) * 100);
+          return `
+            <div>
+              <div class="flex-between">
+                <strong style="font-size:0.9rem;">${escapeHtml(c.label)}</strong>
+                <span class="helper-text">${c.val.toFixed(1)} / 2.0</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const savedWrap = document.getElementById("prog-saved-list");
+      const items = [...state.savedPrompts];
+      EXERCISES.forEach(e => {
+        const arr = state.exercises[e.id]?.attempts || [];
+        if (arr.length) {
+          const last = arr[arr.length - 1];
+          items.push({
+            mode: e.level,
+            text: last.promptText,
+            totalScore: last.totalScore,
+            statusLabel: last.statusLabel
+          });
+        }
+      });
+
+      if (!items.length) {
+        savedWrap.innerHTML =
+          '<p style="font-size:0.9rem; color:var(--muted);">Belum ada prompt yang diuji atau disimpan. Yuk mulai dari Latihan 1 atau Prompt Sandbox!</p>';
+        return;
+      }
+
+      savedWrap.innerHTML = items
+        .map(
+          it => `
+          <div class="rubric-item">
+            <div class="rubric-head">
+              <span class="badge badge-lilac">${escapeHtml(it.mode)}</span>
+              <span class="badge badge-blue">${it.totalScore}/8 &bull; ${escapeHtml(it.statusLabel)}</span>
+            </div>
+            <div style="font-size:0.92rem; color:var(--navy); margin-top:6px;">${escapeHtml(it.text)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function editNicknameInline() {
+      const current = state.nickname || "";
+      const nextName = prompt("Masukkan nama panggilan baru (kosongkan untuk Tamu):", current);
+      if (nextName === null) return;
+      state.nickname = nextName.trim();
+      saveState(state);
+      renderProgress();
+      showToast(`Nama panggilan diperbarui menjadi ${getDisplayName(state)}.`);
+    }
+
+    function openGuideModal() {
+      document.getElementById("guide-modal")?.classList.add("open");
+    }
+
+    function closeGuideModal() {
+      document.getElementById("guide-modal")?.classList.remove("open");
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal")?.classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal")?.classList.remove("open");
+    }
+
+    function confirmResetProgress() {
+      state = resetStateData();
+      saveState(state);
+      closeResetModal();
+      navigate("onboarding");
+      showToast("Semua progres lokal sudah direset.");
+    }
+
+    function bindEvents() {
+      document.getElementById("brand-home-btn")?.addEventListener("click", () => navigate("home"));
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.addEventListener("click", () => navigate(btn.getAttribute("data-nav")));
+      });
+
+      document.getElementById("btn-edit-nickname")?.addEventListener("click", editNicknameInline);
+      document.getElementById("btn-open-guide")?.addEventListener("click", openGuideModal);
+      document.getElementById("btn-close-guide")?.addEventListener("click", closeGuideModal);
+      document.getElementById("btn-open-reset")?.addEventListener("click", openResetModal);
+      document.getElementById("btn-cancel-reset")?.addEventListener("click", closeResetModal);
+      document.getElementById("btn-confirm-reset")?.addEventListener("click", confirmResetProgress);
+      document.getElementById("btn-export-json")?.addEventListener("click", () => {
+        const payload = {
+          app: "RuangPrompt",
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ruangprompt-progres.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Data progres berhasil diekspor ke JSON.");
+      });
+
+      document.getElementById("guide-modal")?.addEventListener("click", e => {
+        if (e.target.id === "guide-modal") closeGuideModal();
+      });
+      document.getElementById("reset-modal")?.addEventListener("click", e => {
+        if (e.target.id === "reset-modal") closeResetModal();
+      });
+
+      document.getElementById("btn-start-app")?.addEventListener("click", () => startApp(false));
+      document.getElementById("btn-start-guest")?.addEventListener("click", () => startApp(true));
+
+      document.getElementById("btn-next-ex")?.addEventListener("click", openNextExercise);
+      document.getElementById("tab-weak")?.addEventListener("click", () => switchPreview("weak"));
+      document.getElementById("tab-strong")?.addEventListener("click", () => switchPreview("strong"));
+
+      document.addEventListener("click", e => {
+        const openExBtn = e.target.closest("[data-open-ex]");
+        if (openExBtn) {
+          openExercise(openExBtn.getAttribute("data-open-ex"));
+          return;
+        }
+        const chipBtn = e.target.closest("#ex-chips [data-snippet]");
+        if (chipBtn) {
+          appendChip(chipBtn.getAttribute("data-snippet"));
+          return;
+        }
+        const attemptBtn = e.target.closest("#attempt-pills [data-attempt-idx]");
+        if (attemptBtn) {
+          viewAttempt(Number(attemptBtn.getAttribute("data-attempt-idx")));
+        }
+      });
+
+      document.getElementById("ex-prompt-input")?.addEventListener("input", () => {
+        updateWordCount("ex-prompt-input", "ex-word-count");
+      });
+      document.getElementById("btn-check-ex")?.addEventListener("click", evaluateExercisePrompt);
+      document.getElementById("btn-weak-ex")?.addEventListener("click", loadExerciseWeakExample);
+      document.getElementById("btn-clear-ex")?.addEventListener("click", clearExerciseInput);
+
+      document.getElementById("btn-load-preset")?.addEventListener("click", loadSandboxPreset);
+      document.getElementById("btn-eval-sandbox")?.addEventListener("click", evaluateSandboxPrompt);
+      document.getElementById("btn-clear-sandbox")?.addEventListener("click", () => {
+        const el = document.getElementById("sb-prompt-input");
+        if (el) el.value = "";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      if (state.onboarded) {
+        navigate("home");
+      } else {
+        navigate("onboarding");
+      }
+    });
+  </script>
+</body>
+</html>
